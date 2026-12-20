@@ -22,11 +22,11 @@ const scroller=select('#story'), passages=[...document.querySelectorAll('.pass')
 let frame=0;
 function travel(){
  frame=0;
- const {height,top,bottom}=scroller.getBoundingClientRect();
+ const height=scroller.clientHeight;
  for(const el of passages){
   const rect=el.getBoundingClientRect();
-  if(rect.bottom<top||rect.top>bottom)continue;
-  const p=Math.max(0,Math.min(1,(bottom-rect.top)/(height+rect.height)));
+  if(rect.bottom<0||rect.top>height)continue;
+  const p=Math.max(0,Math.min(1,(height-rect.top)/(height+rect.height)));
   const d=p-.5;
   const layer=el.firstElementChild;
   layer.style.transform=el.classList.contains("garden-pass")?
@@ -88,18 +88,18 @@ function resetNames(){
  profiles.forEach(el=>el.classList.remove('shown'));
 }
 function showNames(){
- const {height:h,top:offset}=scroller.getBoundingClientRect();
- if(profiles[0].getBoundingClientRect().top>=offset+h*.92){
+ const h=scroller.clientHeight;
+ if(profiles[0].getBoundingClientRect().top>=h*.92){
   if(firstShown)resetNames();
   return;
  }
- if(!firstShown && profiles[0].querySelector('h2').getBoundingClientRect().top<offset+h*.69){
+ if(!firstShown && profiles[0].querySelector('h2').getBoundingClientRect().top<h*.69){
   firstShown=performance.now();
   profiles[0].classList.add('shown');
  }
  if(firstShown && !profiles[1].classList.contains('shown')){
   clearTimeout(secondTimer);
-  if(profiles[1].getBoundingClientRect().top<offset+h*.74){
+  if(profiles[1].getBoundingClientRect().top<h*.74){
    secondTimer=setTimeout(()=>profiles[1].classList.add('shown'),Math.max(0,firstShown+1650-performance.now()));
   }
  }
