@@ -221,3 +221,16 @@ aside .garden:after{top:96%}
  #story #acara h3{margin:8px auto 3px}
 }
 main{overflow:clip}
+
+/* Use the invitation's original palette even when the OS prefers dark mode. */
+:root{color-scheme:light;color-scheme:only light;background-color:#ffedcd}
+body,main,aside,#cover,#story,button,.btn{color-scheme:only light}
+main,aside,#cover{background-color:#ffedcd}
+@media (forced-colors:none){
+ body,.content,.invitation,.heading,.intro,.next{color:#731318;-webkit-text-fill-color:#731318}
+ .script{color:#961619;-webkit-text-fill-color:#961619}
+ em{-webkit-text-fill-color:#bd7215}
+ .and{-webkit-text-fill-color:#c18125}
+ button,.btn{color:#fff7df;-webkit-text-fill-color:#fff7df;background-color:#801416}
+ .seal{-webkit-text-fill-color:#ffe19a}
+}
