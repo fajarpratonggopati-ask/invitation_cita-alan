@@ -234,3 +234,20 @@ main,aside,#cover{background-color:#ffedcd}
  button,.btn{color:#fff7df;-webkit-text-fill-color:#fff7df;background-color:#801416}
  .seal{-webkit-text-fill-color:#ffe19a}
 }
+
+/* Samsung Internet may recolor text before compositing. Restore the original
+   ink from glyph alpha. Keep controls and accessibility palettes independent. */
+@media screen and (forced-colors:none){
+ .samsung main,.samsung #cover,.samsung aside{background-image:none}
+ .samsung :is(main,#cover,aside)::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:#ffedcd url(assets/paper.webp) center/100% 100%;
+  filter:url(#parchment)
+ }
+ .samsung .sky{filter:url(#parchment)}
+ .samsung :is(.label,.date,.invitation p,#guest,.content p,.content i,blockquote,h3,.time,#counter,.next){filter:url(#ink)}
+ .samsung :is(.time,.content i){display:inline-block}
+ .samsung :is(.content h2,.script>span){filter:url(#calligraphy)}
+ .samsung :is(.script>em,.and){filter:url(#gilt)}
+ .samsung :is(.script>span,.script>em){display:inline-block}
+}
